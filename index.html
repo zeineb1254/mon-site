@@ -1,0 +1,715 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Découvrir le Maroc - Zinou</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary: #29d9d5;
+            --dark: #111;
+            --grey: #1e1e1e;
+            --text-white: #fff;
+            --text-grey: #ccc;
+        }
+
+        
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 62.5%; /* 1rem = 10px */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-white);
+            line-height: 1.6;
+           
+            transition: background-color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- HEADER FLEXBOX --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 17, 17, 0.95);
+            padding: 1rem 5%;
+
+            /* FLEXBOX LOGIC */
+            display: flex;
+            justify-content: space-between; /* Espace égal entre Logo, Nav, Bouton */
+            align-items: center; /* Centrage vertical */
+
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .navbar {
+            /* FLEXBOX LOGIC pour les liens */
+            display: flex;
+            justify-content: space-between; /* Espacement entre les liens */
+            align-items: center;
+            gap: 2rem; /* Espace minimum */
+        }
+
+        .navbar a {
+            font-size: 1.4rem;
+            color: var(--text-grey);
+            transition: color 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .navbar a:hover {
+            color: var(--primary);
+        }
+
+        .btn-reservation {
+            padding: 0.7rem 2rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-weight: 600;
+            background-color: transparent; /* Ajout d'un background transparent par défaut */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .btn-reservation:hover {
+            background-color: var(--primary); /* Utilisation de background-color */
+            color: var(--dark);
+        }
+
+        /* --- RESPONSIVE MENU (CSS ONLY) --- */
+        #nav-check {
+            display: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 2.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: #1a1a1a;
+                flex-direction: column; /* Passe en colonne sur mobile */
+                justify-content: center; /* Centre les liens verticalement */
+                transition: right 0.4s ease; /* Transition plus douce et spécifique */
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+                z-index: 1001;
+            }
+
+            .navbar a {
+                margin: 1.5rem 0;
+                font-size: 2rem;
+            }
+
+            #nav-check:checked ~ .navbar {
+                right: 0;
+            }
+
+            .btn-reservation {
+                display: none;
+            }
+        }
+
+        /* --- HERO SECTION FLEXBOX (AVEC IMAGE DÉSERT) --- */
+        #home {
+            height: 100vh;
+            /* UTILISATION DE L'IMAGE DÉSERT EN HAUTE RÉSOLUTION */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://www.visitmorocco.com/sites/default/files/styles/thumbnail_events_slider/public/thumbnails/image/desert.jpg?itok=-SRlMkSb');
+            background-size: cover;
+            background-position: center;
+
+            /* FLEXBOX LOGIC */
+            display: flex;
+            flex-direction: column; /* Colonne pour Texte puis Recherche */
+            justify-content: center; /* Centrage vertical global */
+            align-items: center; /* Centrage horizontal */
+
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero-content h3 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content h3 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.6rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+        }
+
+        /* --- SEARCH BAR FLEXBOX --- */
+        .find-trip-container {
+            position: absolute;
+            bottom: -50px;
+            width: auto;
+            min-width: 300px;
+            background: rgba(34, 34, 34, 0.9);
+            padding: 2rem 4rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+
+            /* FLEXBOX LOGIC */
+            display: flex;
+            justify-content: center; /* Centre le bouton */
+            align-items: center;
+            /* Ajout d'une transition douce pour les changements de background-color et box-shadow */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .search-btn {
+            padding: 1.2rem 4rem; /* Ajustement du padding pour correspondre à la description */
+            background: var(--primary);
+            color: var(--dark);
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 1.6rem;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .search-btn:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* --- LAYOUT GENERAL --- */
+        section {
+            padding: 8rem 10% 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 3rem;
+            color: var(--text-white);
+            text-transform: capitalize;
+            border-left: 5px solid var(--primary);
+            padding-left: 1.5rem;
+        }
+
+        /* --- A PROPOS FLEXBOX (AVEC IMAGE AGADIR) --- */
+        #a-propos {
+            background-color: var(--dark);
+            /* Ajout d'une transition douce pour les changements de background-color */
+            transition: background-color 0.3s ease;
+        }
+
+        .about-container {
+            /* FLEXBOX LOGIC */
+            display: flex;
+            justify-content: space-between; /* Espace max entre image et texte */
+            align-items: center; /* Alignement vertical */
+            gap: 4rem; /* Espace minimum */
+            flex-wrap: wrap; /* Permet le passage à la ligne sur mobile */
+        }
+
+        .about-img, .about-text {
+            flex: 1 1 400px;
+        } /* Base de 400px, peut grandir/rétrécir */
+
+        .about-img img {
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: -10px 10px 0 var(--primary);
+            transition: box-shadow 0.3s ease; /* Ajout d'une transition douce pour la box-shadow */
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.5rem;
+            color: var(--text-grey);
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        /* --- DESTINATIONS (FLEXBOX GRID) --- */
+        #popular-destination {
+            background-color: var(--grey);
+            /* Ajout d'une transition douce pour les changements de background-color */
+            transition: background-color 0.3s ease;
+        }
+
+        .grid-container {
+            /* REMPLACEMENT DE GRID PAR FLEXBOX */
+            display: flex;
+            flex-wrap: wrap; /* Les éléments passent à la ligne */
+            justify-content: space-between; /* Espace égal entre les cartes */
+            gap: 2rem; /* Espace entre les lignes aussi */
+        }
+
+        .card {
+            /* LOGIQUE FLEX POUR LA RESPONSIVITÉ */
+            flex: 1 1 300px; /* Grandit, rétrécit, base 300px */
+            background: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            height: 400px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(41, 217, 213, 0.2);
+        }
+
+        .card-img {
+            height: 100%;
+            width: 100%;
+            transition: transform 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 2rem;
+            transform: translateY(60px);
+            transition: transform 0.3s ease, height 0.3s ease, background 0.3s ease; /* Transition plus spécifique */
+
+            /* FLEXBOX INTERNE AU CONTENU */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centre le texte */
+            text-align: center;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.1);
+        }
+
+        .card:hover .card-content {
+            transform: translateY(0);
+            height: 100%;
+            justify-content: center; /* Centre tout verticalement au survol */
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.4));
+        }
+
+        .card-content h4 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.1s; /* Transition plus spécifique */
+        }
+
+        .card:hover .card-content p {
+            opacity: 1;
+        }
+
+        .card-btn {
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease 0.2s, color 0.3s ease, background-color 0.3s ease; /* Transition plus spécifique */
+            cursor: pointer;
+            background-color: transparent; /* Ajout d'un background transparent par défaut */
+        }
+
+        .card:hover .card-btn {
+            opacity: 1;
+        }
+
+        .card-btn:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+        }
+
+        /* --- CONTACT FLEXBOX --- */
+        #contact {
+            background-color: var(--dark);
+            /* Ajout d'une transition douce pour les changements de background-color */
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-wrapper {
+            /* FLEXBOX LOGIC */
+            display: flex;
+            justify-content: space-between; /* Formulaire à gauche, Map à droite */
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .contact-form, .contact-map {
+            flex: 1 1 400px;
+        }
+
+        .contact-form {
+            background: #222;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            color: var(--text-grey);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 1.4rem;
+            /* Ajout d'une transition douce pour les changements de background-color et border-color */
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            background-color: #333;
+        }
+
+        .contact-map {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: #000;
+            font-weight: 700;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease, letter-spacing 0.3s ease; /* Transition plus spécifique */
+        }
+
+        .submit-btn:hover {
+            background: #fff;
+            letter-spacing: 1px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #222;
+            /* Ajout d'une transition douce pour les changements de background-color */
+            transition: background-color 0.3s ease;
+        }
+
+        footer p {
+            font-size: 1.4rem;
+            color: var(--text-grey);
+        }
+
+        footer span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- MEDIA QUERIES ADJUSTMENTS --- */
+        @media (max-width: 991px) {
+            html {
+                font-size: 55%;
+            }
+
+            header {
+                padding: 1.5rem;
+            }
+
+            section {
+                padding: 6rem 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h3 {
+                font-size: 2.5rem;
+            }
+
+            .find-trip-container {
+                position: relative;
+                bottom: 0;
+                margin-top: -30px;
+                width: 90%;
+            }
+
+            /* Force flex-direction column sur mobile pour ces sections */
+            .about-container, .contact-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text p {
+                text-align: center;
+            }
+
+            .about-img {
+                margin: 0 auto;
+            }
+
+            /* Cartes prennent 100% sur mobile */
+            .card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- Checkbox Hack pour le menu mobile -->
+        <input type="checkbox" id="nav-check">
+        <label for="nav-check" class="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </label>
+
+        <a href="#" class="logo">Morocco<span>Tour.</span></a>
+
+        <nav class="navbar">
+            <a href="#home">Accueil</a>
+            <a href="#a-propos">À propos</a>
+            <a href="#popular-destination">Villes</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#" class="btn-reservation">Réserver</a>
+    </header>
+
+    <!-- Hero Section (Background Désert) -->
+    <section id="home">
+        <div class="hero-content">
+            <h3><span>Découvrir</span> Le Maroc</h3>
+            <p>Dès le confort de votre chez-vous, explorez la magie, l'histoire et la beauté des paysages marocains.</p>
+            <a href="#popular-destination" class="btn-reservation" style="background:var(--primary); color:#000;">Explorer</a>
+        </div>
+
+       
+    </section>
+
+    <!-- À Propos Section (Image Agadir) -->
+    <section id="a-propos">
+        <div class="section-header">
+            <h2>À Propos</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-img">
+                <!-- Utilisation d'un alt text plus descriptif -->
+                <img src="pic M/télécharger.jpg">
+            </div>
+            <div class="about-text">
+                <h3>Une immersion culturelle unique</h3>
+                <p>Le Maroc est un pays de contrastes, où les montagnes rencontrent le désert et l'océan Atlantique. De la chaleur de l'hospitalité berbère à l'architecture mauresque raffinée, chaque région raconte une histoire.</p>
+                <p>Notre mission est de vous faire vivre cette expérience à travers un voyage virtuel inoubliable, mettant en lumière les trésors cachés et les destinations emblématiques du Royaume.</p>
+                <a href="#" class="btn-reservation">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Populaires (Flexbox Grid) -->
+    <section id="popular-destination">
+        <div class="section-header">
+            <h2>Destinations Populaires</h2>
+        </div>
+        <div class="grid-container">
+            <!-- Rabat -->
+            <div class="card">
+                <img src="pic M/rabat.jpg" alt="Vue de la Tour Hassan à Rabat" class="card-img">
+                <div class="card-content">
+                    <h4>Rabat</h4>
+                    <p>Capitale moderne et historique, connue pour la tour Hassan et le mausolée Mohammed V.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+            <!-- Casablanca -->
+            <div class="card">
+                <img src="pic M/Hassan II Mosque, Casablanca.jpg" alt="La Mosquée Hassan II à Casablanca" class="card-img">
+                <div class="card-content">
+                    <h4>Casablanca</h4>
+                    <p>Cœur économique du pays, célèbre pour son port et la majestueuse mosquée Hassan II.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+            <!-- Agadir -->
+            <div class="card">
+                <img src="pic M/morocco agadir.jpg" alt="Plage d'Agadir avec vue sur l'océan Atlantique" class="card-img">
+                <div class="card-content">
+                    <h4>Agadir</h4>
+                    <p>Station balnéaire soleil, célèbre pour ses plages infinies et son climat doux.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+            <!-- Tanger -->
+            <div class="card">
+                <img src="pic M/Grottes d'Hercule Tanger Morocco.jpg" alt="Vue de la médina de Tanger" class="card-img">
+                <div class="card-content">
+                    <h4>Tanger</h4>
+                    <p>Port stratégique entre l'Europe et l'Afrique, connue pour sa médina et son ambiance unique.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+            <!-- Al Hoceima -->
+            <div class="card">
+                <img src="pic M/Al Hoceima 🇲🇦.jpg" alt="Plage de Al Hoceima avec les montagnes du Rif en arrière-plan" class="card-img">
+                <div class="card-content">
+                    <h4>Al Hoceima</h4>
+                    <p>La perle de la Méditerranée, réputée pour ses plages sauvages et les montagnes du Rif.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+            <!-- Marrakech -->
+            <div class="card">
+                <img src="pic M/La Menara, Marrakech.jpg" alt="La place Jemaa el-Fna à Marrakech" class="card-img">
+                <div class="card-content">
+                    <h4>Marrakech</h4>
+                    <p>La ville rouge, célèbre pour ses souks animés et la place Jemaa el-Fna.</p>
+                    <a href="#" class="card-btn">Lire Plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Contactez-nous</h2>
+        </div>
+        <div class="contact-wrapper">
+            <!-- Ajout d'un attribut d'accessibilité aria-label -->
+            <form class="contact-form" aria-label="Formulaire de contact">
+                <div class="form-group">
+                    <label for="name">Nom Complet</label>
+                    <input type="text" id="name" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" placeholder="Réservation ou question">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Votre message ici..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Envoyer le message</button>
+            </form>
+            <div class="contact-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52901278.59252338!2d-17.46728475641572!3d21.794431753518584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd98e6cc4639ec95%3A0x638e4c26f83c3fba!2sMaroc!5e0!3m2!1sfr!2sfr!4v1689654321000!5m2!1sfr!2sfr"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p> Réalisé par <span>Zeineb taghroutane et Rania tich</span>&nbsp;<div><br></div></p>
+    </footer>
+
+</body>
+</html>
+```
